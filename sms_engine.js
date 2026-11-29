@@ -1146,7 +1146,7 @@
       // Detect "money into the user's own account" (incoming destination).
       // NARROW: only an explicit transfer-destination phrase naming the user's OWN account.
       // Never matches "في بطاقتك" (purchase SMS), "لحساب ..." or "إلى حساب <name>" (someone else's account).
-      const isToUserAccount = /(?:(?:إلى|الى)\s*[:\-]?\s*(?:حسابك(?:م)?|بطاقتك(?:م)?)|في\s+حسابك(?:م)?|\b(?:to|into)\s+your\s+(?:account|card|wallet)\b)/i.test(normalized);
+      const isToUserAccount = /(?:(?:إلى|الى)\s*[:\-]?\s*(?:حسابك(?:م)?)|في\s+حسابك(?:م)?|\b(?:to|into)\s+your\s+(?:account|card|wallet)\b)/i.test(normalized);
       const isFromUserAccount = /(?:من\s+(?:حسابك|بطاقتك|كارتك|محفظتك)|\bfrom\s+your\s+(?:account|card|wallet)\b)/i.test(normalized);
       const hasTransferKeyword = /تحويل|تحويلات|\btransfer\b|\btransferred\b|\breceived\b/i.test(normalized);
       // Any explicit debit wording means money is LEAVING; never force it to income.
@@ -1154,8 +1154,8 @@
       const isMoneyIntoUserAccount = isToUserAccount && !isFromUserAccount && hasTransferKeyword && !hasDebitWord;
 
       // Type
-      const isExplicitIncoming = isMoneyIntoUserAccount || /\b(refund|refunded|deposited|deposit|credited|credit|reversed|reversal|cash\s*in|transfer\s*received|received|received\s*from)\b|استرداد|إيداع|ايداع|دائن|اضافة|إضافة|تحويل\s*وارد|تم\s*استلام(?:\s*تحويل|\s*مبلغ)?|استلام|استقبلت|تم\s*استقبال|تمت?\s*إضافة|أودع|اودع|تم\s*إيداع|تم\s*ايداع|إيداع\s*نقدي|ايداع\s*نقدي/i.test(normalized);
-      const isDebit = /\b(purchase|purchased|paid|debit|debited|spent|withdrawn|withdraw|charge|charged|was\s*charged|transferred|transfer|sent|pos|online|atm|cash\s*out)\b|شراء|خصم|مدين|سحب|دفع|عملية\s*(?:خصم|شراء|سحب|دفع|تسوق)|تمت?\s*عملية\s*(?:خصم|شراء|سحب|دفع|تسوق)|تسوق|شحن|تحويل\s*صادر|تم\s*تنفيذ\s*تحويل|تحويل\s*لحظي|تم\s*تحويل|أرسلت|ارسلت|تم\s*ارسال/i.test(normalized);
+      const isExplicitIncoming = isMoneyIntoUserAccount || /\b(refund|refunded|deposited|deposit|credited|credit|reversed|reversal|cash\s*in|transfer\s*received|received|received\s*from)\b|استرداد|إيداع|ايداع|دائن|اضافة|إضافة|تحويل\s*وارد|تم\s*استلام(?:\s*تحويل|\s*مبلغ)|استقبلت|تم\s*استقبال|تمت?\s*إضافة|أودع|اودع|تم\s*إيداع|تم\s*ايداع|إيداع\s*نقدي|ايداع\s*نقدي/i.test(normalized);
+      const isDebit = /\b(purchase|purchased|paid|debit|debited|spent|withdrawn|withdraw|charge|charged|was\s*charged|transferred|transfer|sent|pos|online|atm|cash\s*out)\b|شراء|خصم|مدين|سحب|دفع|تمت?\s*عملية|عملية\s*(?:خصم|شراء|سحب|دفع|تسوق)|تسوق|شحن|تحويل\s*صادر|تم\s*تنفيذ\s*تحويل|تحويل\s*لحظي|تم\s*تحويل|أرسلت|ارسلت|تم\s*ارسال/i.test(normalized);
       const isCredit = isExplicitIncoming;
 
       if (!isDebit && !isCredit) return null;

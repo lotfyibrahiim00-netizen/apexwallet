@@ -51,12 +51,12 @@ public class BankSmsParser {
 
     private static final Pattern CREDIT_PATTERN = Pattern.compile(
             "(?i)\\b(refund|refunded|deposited|deposit|credited|credit|reversed|reversal|cash\\s*in|transfer\\s*received|received|received\\s*from)\\b|" +
-            "استرداد|إيداع|ايداع|دائن|اضافة|إضافة|تحويل\\s*وارد|تم\\s*استلام(?:\\s*تحويل|\\s*مبلغ)?|استلام|استقبلت|تم\\s*استقبال|تمت?\\s*إضافة|أودع|اودع|تم\\s*إيداع|تم\\s*ايداع|إيداع\\s*نقدي|ايداع\\s*نقدي"
+            "استرداد|إيداع|ايداع|دائن|اضافة|إضافة|تحويل\\s*وارد|تم\\s*استلام(?:\\s*تحويل|\\s*مبلغ)|استقبلت|تم\\s*استقبال|تمت?\\s*إضافة|أودع|اودع|تم\\s*إيداع|تم\\s*ايداع|إيداع\\s*نقدي|ايداع\\s*نقدي"
     );
 
     // Patterns for narrow incoming-transfer gate (ported verbatim from sms_engine.js at 28cba2d)
     private static final Pattern IS_TO_USER_ACCOUNT_PATTERN = Pattern.compile(
-            "(?i)(?:(?:إلى|الى)\\s*[:\\-]?\\s*(?:حسابك(?:م)?|بطاقتك(?:م)?)|في\\s+حسابك(?:م)?|\\b(?:to|into)\\s+your\\s+(?:account|card|wallet)\\b)"
+            "(?i)(?:(?:إلى|الى)\\s*[:\\-]?\\s*(?:حسابك(?:م)?)|في\\s+حسابك(?:م)?|\\b(?:to|into)\\s+your\\s+(?:account|card|wallet)\\b)"
     );
 
     private static final Pattern IS_FROM_USER_ACCOUNT_PATTERN = Pattern.compile(
