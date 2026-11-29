@@ -1493,7 +1493,7 @@ function initApp() {
     }
 
     if (linkedAccContainer) {
-      if (cardType === 'debit') {
+      if (cardType === 'debit' || cardType === 'credit') {
         linkedAccContainer.classList.remove('hidden');
         // Populate linked accounts
         const bankId = document.getElementById('card-bank-select')?.value;
@@ -1979,7 +1979,7 @@ function initApp() {
           cardType,
           colorPreset,
           digitsPosition,
-          linkedAccountId: cardType === 'debit' ? linkedAccountId : null,
+          linkedAccountId: (cardType === 'debit' || cardType === 'credit') ? (linkedAccountId || null) : null,
           monthlyTarget,
           creditLimit,
           cycleStartDay,
@@ -2065,7 +2065,7 @@ function initApp() {
       const updatePayload = {
         name,
         bankId: targetBank ? targetBank.id : card.bankId,
-        linkedAccountId: card.cardType === 'debit' ? (linkedAccountId || null) : card.linkedAccountId,
+        linkedAccountId: (card.cardType === 'debit' || card.cardType === 'credit') ? (linkedAccountId || null) : null,
         monthlyTarget: targetVal,
         creditLimit: card.cardType === 'credit' ? creditLimit : card.creditLimit
       };
@@ -2695,8 +2695,8 @@ function initApp() {
             ${formatAmountInlineHtml(tx.amount, {
               useSans: true,
               prefixSign: isInc ? '+' : '-',
-              numClass: `text-[16px] font-extrabold ${isInc ? 'text-[#F5B700]' : 'text-[#F3F1EC]'}`,
-              currClass: 'text-[11px] text-[#C8CAD0] font-semibold'
+              numClass: `text-[16px] font-extrabold ${isInc ? 'text-[#4ADE80]' : 'text-[#F87171]'}`,
+              currClass: `text-[11px] font-semibold ${isInc ? 'text-[#4ADE80]/85' : 'text-[#C8CAD0]'}`
             })}
           </div>
         </div>
@@ -3261,12 +3261,13 @@ function initApp() {
                     return `
                       <div class="p-3.5 rounded-2xl bg-[#2A2B31] border border-[#43464F] flex justify-between items-center card-press">
                         <div class="min-w-0 flex-1">
-                          <div class="flex items-center gap-2">
+                          <div class="flex items-center gap-2 flex-wrap">
                             <span class="text-[15px] font-bold text-[#F3F1EC] truncate">${c.name}</span>
                             <span class="text-[11px] bg-[#1A1B1F] border border-[#43464F] text-[#C8CAD0] px-2 py-0.5 rounded-full font-bold shrink-0">${t('card_' + (c.cardType || 'credit'))}</span>
+                            ${linkedAcc ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-[#4ADE80] bg-[#4ADE80]/10 border border-[#4ADE80]/30 px-2 py-0.5 rounded-full">✓ ${linkedAcc.name}</span>` : (c.cardType === 'debit' ? `<button type="button" onclick="window.openEditCardModal('${c.id}')" class="inline-flex items-center gap-1 text-[11px] font-bold text-[#F5B700] hover:underline bg-[#F5B700]/10 border border-[#F5B700]/30 px-2 py-0.5 rounded-full">🔗 ${getLang() === 'ar' ? 'ربط بحساب' : 'Link account'}</button>` : '')}
                           </div>
                           <p class="text-xs text-[#C8CAD0] font-mono mt-1">
-                            •••• ${c.last4} ${c.cycleStartDay ? `• ${t('cycle_word')} ${c.cycleStartDay}–${c.cycleEndDay}` : ''} ${linkedAcc ? `• ${linkedAcc.name}` : ''}
+                            •••• ${c.last4} ${c.cycleStartDay ? `• ${t('cycle_word')} ${c.cycleStartDay}–${c.cycleEndDay}` : ''}
                           </p>
                           <div class="w-full bg-[#1A1B1F] rounded-full h-1.5 mt-2 overflow-hidden">
                             <div class="${cStat.isExceeded ? 'bg-[#E6A8A8]' : 'bg-[#F5B700]'} h-full rounded-full" style="width: ${cStat.percentage}%;"></div>
@@ -3405,8 +3406,8 @@ function initApp() {
                     ${formatAmountInlineHtml(tx.amount, {
                       useSans: true,
                       prefixSign: tx.direction === 'income' ? '+' : '-',
-                      numClass: `text-[15.5px] font-extrabold ${tx.direction === 'income' ? 'text-[#F5B700]' : 'text-[#F3F1EC]'}`,
-                      currClass: 'text-[11px] text-[#C8CAD0] font-semibold'
+                      numClass: `text-[15.5px] font-extrabold ${tx.direction === 'income' ? 'text-[#4ADE80]' : 'text-[#F87171]'}`,
+                      currClass: `text-[11px] font-semibold ${tx.direction === 'income' ? 'text-[#4ADE80]/85' : 'text-[#C8CAD0]'}`
                     })}
                     <button onclick="window.confirmDeleteTx('${tx.id}')" class="text-[#C8CAD0] hover:text-[#E6A8A8] w-8 h-8 flex items-center justify-center rounded-full transition-colors">
                       <i data-lucide="trash" class="w-4 h-4"></i>
@@ -4549,7 +4550,7 @@ function initApp() {
 
     updateEditLooks(true);
 
-    if (card.cardType === 'debit') {
+    if (card.cardType === 'debit' || card.cardType === 'credit') {
       if (linkedSection) linkedSection.classList.remove('hidden');
       if (linkedSelect) {
         const accs = card.bankId ? store.getAccountsForBank(card.bankId) : store.accounts;

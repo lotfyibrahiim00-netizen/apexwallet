@@ -1331,7 +1331,7 @@ class WalletAppStore {
     return this.accounts.filter(a => a.bankId === bankId);
   }
 
-  addAccount({ bankId, name, identifierDigits, digitsPosition, balance, currency }) {
+  addAccount({ bankId, name, identifierDigits, digitsPosition, balance, currency, linkedCardId }) {
     if (!identifierDigits || !/^\d{4}$/.test(identifierDigits)) {
       throw new Error('Please enter exactly 4 digits identifying the account.');
     }
@@ -1350,6 +1350,20 @@ class WalletAppStore {
       createdAt: new Date().toISOString()
     };
     this.accounts.push(newAcc);
+
+    // Auto-link: If a specific card is selected, link it; otherwise auto-link unlinked debit cards under the same bank
+    if (linkedCardId) {
+      const c = this.getCard(linkedCardId);
+      if (c && c.bankId === bankId) {
+        c.linkedAccountId = id;
+      }
+    } else {
+      const unlinkedDebit = this.cards.filter(c => c.bankId === bankId && c.cardType === 'debit' && !c.linkedAccountId);
+      if (unlinkedDebit.length > 0) {
+        unlinkedDebit.forEach(c => { c.linkedAccountId = id; });
+      }
+    }
+
     this.saveState();
     return newAcc;
   }
